@@ -1,0 +1,428 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Trilha da Fluência - Inside the office</title>
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --azul-escuro: #0a2742;
+            --azul-claro: #a8c4dc;
+            --fundo-azulado: #eaf2f8; /* Novo fundo azulado */
+            --off-white: #fffbf6; 
+            --bronze: #b88a4d;
+            --terracota: #a61e00;
+            --text-main: #1e293b;
+            --white: #ffffff;
+            --success-green: #22c55e;
+        }
+
+        body {
+            font-family: 'Roboto', sans-serif;
+            background-color: var(--fundo-azulado); /* Aplicado o fundo azulado */
+            color: var(--text-main);
+            margin: 0;
+            padding: 0;
+            line-height: 1.7;
+            font-size: 18px;
+        }
+
+        header {
+            background-color: var(--azul-escuro);
+            color: var(--white);
+            padding: 30px 20px;
+            text-align: center;
+            border-bottom: 5px solid var(--bronze);
+        }
+
+        header .brand-name { 
+            font-weight: 400; 
+            margin: 0; 
+            font-size: 13px; 
+            text-transform: uppercase;
+            letter-spacing: 4px;
+            color: var(--azul-claro);
+            opacity: 0.9;
+        }
+        
+        header h1 { 
+            font-weight: 700; 
+            margin: 8px 0; 
+            font-size: 46px; 
+            letter-spacing: -1px;
+            line-height: 1.1;
+        }
+
+        header .subtitle { 
+            font-weight: 300; 
+            font-size: 18px; 
+            color: var(--azul-claro); 
+            margin: 0; 
+        }
+
+        .page-wrapper {
+            max-width: 1200px;
+            margin: 40px auto;
+            padding: 0 20px;
+        }
+
+        .tabs-header {
+            display: flex;
+            gap: 10px;
+            border-bottom: 2px solid var(--azul-claro);
+            margin-bottom: 40px;
+            overflow-x: auto;
+        }
+        
+        .tab-button {
+            background-color: transparent;
+            color: var(--azul-escuro);
+            border: none;
+            padding: 16px 30px;
+            font-size: 16px;
+            font-weight: 700;
+            cursor: pointer;
+            border-radius: 8px 8px 0 0;
+            transition: all 0.3s ease;
+            opacity: 0.6;
+            text-transform: uppercase;
+            white-space: nowrap;
+        }
+        
+        .tab-button:hover {
+            opacity: 1;
+            background-color: rgba(168, 196, 220, 0.15);
+        }
+        
+        .tab-button.active {
+            background-color: var(--azul-escuro);
+            color: var(--white);
+            opacity: 1;
+        }
+        
+        .tab-content {
+            display: none;
+            animation: fadeIn 0.4s ease-out;
+        }
+        
+        .tab-content.active {
+            display: block;
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .main-panel {
+            background-color: var(--white);
+            border-radius: 12px;
+            padding: 40px;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.04);
+            border-top: 6px solid var(--bronze);
+        }
+
+        h2.section-title {
+            color: var(--azul-escuro);
+            font-size: 28px;
+            margin-top: 0;
+            margin-bottom: 25px;
+            border-bottom: 1px solid var(--azul-claro);
+            padding-bottom: 10px;
+        }
+
+        /* SHADOWING BOX */
+        .shadowing-box {
+            background-color: #f8fafc;
+            border-left: 5px solid var(--bronze);
+            padding: 20px 25px;
+            border-radius: 8px;
+            margin-bottom: 30px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.02);
+            border-top: 1px solid var(--azul-claro);
+            border-right: 1px solid var(--azul-claro);
+            border-bottom: 1px solid var(--azul-claro);
+        }
+
+        .shadowing-box p {
+            margin: 0;
+            font-size: 16px;
+            color: var(--azul-escuro);
+        }
+
+        .content-grid {
+            display: grid;
+            grid-template-columns: 450px 1fr;
+            gap: 40px;
+            align-items: start;
+        }
+
+        .video-wrapper {
+            position: relative;
+            padding-bottom: 56.25%;
+            height: 0;
+            overflow: hidden;
+            border-radius: 12px;
+            box-shadow: 0 10px 25px rgba(10, 39, 66, 0.12);
+            border: 2px solid var(--bronze);
+            background-color: #000;
+        }
+
+        .video-wrapper iframe {
+            position: absolute;
+            top: 0; left: 0; width: 100%; height: 100%; border: 0;
+        }
+
+        .transcript-box {
+            background-color: #f8fafc;
+            padding: 30px;
+            border-radius: 12px;
+            border: 1px solid var(--azul-claro);
+            font-size: 19px;
+            line-height: 1.8;
+        }
+
+        /* PRACTICE */
+        .exercise-unit {
+            margin-bottom: 40px;
+            padding: 30px;
+            background: #ffffff;
+            border: 1px solid var(--azul-claro);
+            border-radius: 12px;
+        }
+
+        .written-question { margin-bottom: 25px; }
+        .written-question label { display: block; font-weight: 700; margin-bottom: 10px; color: var(--azul-escuro); font-size: 19px; }
+        .written-question input { width: 100%; padding: 14px; border: 1px solid var(--azul-claro); border-radius: 8px; font-size: 18px; }
+        .suggestion { display: none; font-size: 16px; color: var(--bronze); margin-top: 5px; font-style: italic; }
+
+        .btn-check {
+            background-color: var(--azul-escuro); color: white; border: none; padding: 18px; font-size: 18px; 
+            font-weight: 700; border-radius: 8px; cursor: pointer; width: 100%; text-transform: uppercase; transition: 0.3s;
+        }
+        .btn-check:hover { background-color: var(--terracota); }
+
+        /* SPEAKING */
+        .speaking-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+        .speaking-card {
+            background-color: #ffffff; border-radius: 12px; padding: 25px; border: 1px solid var(--azul-claro);
+            display: flex; align-items: center; gap: 15px; box-shadow: 0 4px 12px rgba(0,0,0,0.03); transition: 0.3s;
+        }
+        .speaking-card:hover { transform: translateX(5px); border-color: var(--bronze); }
+        .speaking-card .number { font-size: 32px; color: var(--bronze); font-weight: 700; min-width: 45px; text-align: center; }
+        .speaking-card .question-text { font-weight: 700; color: var(--azul-escuro); font-size: 19px; line-height: 1.4; flex-grow: 1; }
+
+        .audio-btn {
+            background-color: var(--bronze); color: white; border: none; padding: 8px 15px; border-radius: 20px;
+            font-weight: 700; font-size: 14px; cursor: pointer; transition: 0.3s; display: flex; align-items: center; gap: 5px;
+        }
+
+        #practice-result {
+            display: none; margin-top: 20px; text-align: center; font-weight: 700; padding: 20px; border-radius: 8px;
+        }
+
+        .office-image-analysis {
+            width: 100%;
+            height: auto;
+            border-radius: 12px;
+            margin-bottom: 25px;
+            border: 3px solid var(--azul-claro);
+            box-shadow: 0 8px 20px rgba(0,0,0,0.1);
+        }
+
+        @media (max-width: 900px) {
+            .content-grid, .speaking-grid { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <p class="brand-name">Trilha da fluência</p>
+        <h1>Inside the office</h1>
+        <p class="subtitle">Lesson 2</p>
+    </header>
+
+    <div class="page-wrapper">
+        
+        <nav class="tabs-header">
+            <button class="tab-button active" onclick="changeTab(event, 'shadowing')">🎧 Shadowing</button>
+            <button class="tab-button" onclick="changeTab(event, 'practice')">✍️ Practice</button>
+            <button class="tab-button" onclick="changeTab(event, 'speaking')">🗣️ Speaking</button>
+        </nav>
+
+        <!-- TAB 1: SHADOWING -->
+        <div id="shadowing" class="tab-content active">
+            <h2 class="section-title">Shadowing Exercise</h2>
+            
+            <div class="shadowing-box">
+                <p><strong>Como fazer Shadowing?</strong> Ouça o vídeo e repita as frases quase ao mesmo tempo que o falante. Não espere a frase terminar; tente ser a "sombra" da voz, imitando o ritmo, a velocidade e a entonação original.</p>
+            </div>
+
+            <div class="content-grid">
+                <aside>
+                    <div class="video-wrapper">
+                        <iframe src="https://www.youtube.com/embed/9UsYwTL5T30" allowfullscreen></iframe>
+                    </div>
+                </aside>
+                <main class="main-panel">
+                    <p style="margin-top:0;">Focus on how the narrator describes her portable stand and wireless keyboard.</p>
+                    <div class="transcript-box">
+                        <p><strong>[Transcript]</strong></p>
+                        <p>"Hi everyone! Today I want to show you my minimalist setup. I have a <strong>laptop on a portable stand</strong>. Next to it, I have a <strong>wireless trackpad</strong>. This helps me stay productive anywhere! I only have <strong>two notebooks</strong> and a few essential <strong>highlighters</strong>."</p>
+                    </div>
+                </main>
+            </div>
+        </div>
+
+        <!-- TAB 2: PRACTICE -->
+        <div id="practice" class="tab-content">
+            <main class="main-panel">
+                <h2 class="section-title">Practice Exercises</h2>
+                
+                <!-- SECTION: IMAGE ANALYSIS -->
+                <div class="exercise-unit">
+                    <h3>Exercise 1 – Look and Analyze the Image</h3>
+                    <p>Observe the workspace below and answer the questions using prepositions (on, in, next to, under) and quantifiers.</p>
+                    <img src="https://images.unsplash.com/photo-1518455027359-f3f8164ba6bd?w=1000&q=80" alt="Workspace with laptop and lamp" class="office-image-analysis">
+                    
+                    <div class="written-question" data-answer="on the desk|on the table">
+                        <label>1. Where is the lamp?</label>
+                        <input type="text" placeholder="The lamp is...">
+                        <div class="suggestion">Answer: It is on the desk.</div>
+                    </div>
+                    <div class="written-question" data-answer="under the desk|under the table">
+                        <label>2. Where do you usually put your legs/feet when sitting?</label>
+                        <input type="text" placeholder="Under the...">
+                        <div class="suggestion">Answer: Under the desk.</div>
+                    </div>
+                    <div class="written-question" data-answer="light|wood|brown">
+                        <label>3. What material or color is the desk?</label>
+                        <input type="text">
+                        <div class="suggestion">Answer: It is a light wood / brown desk.</div>
+                    </div>
+                    <div class="written-question" data-answer="yes, there is|yes">
+                        <label>4. Is there a plant on the desk?</label>
+                        <input type="text" placeholder="Yes, ...">
+                        <div class="suggestion">Answer: Yes, there is.</div>
+                    </div>
+                    <div class="written-question" data-answer="yes, there are|yes">
+                        <label>5. Are there any pictures on the wall?</label>
+                        <input type="text" placeholder="Yes, ...">
+                        <div class="suggestion">Answer: Yes, there are.</div>
+                    </div>
+                    <div class="written-question" data-answer="yes, there is some|yes">
+                        <label>6. Is there any coffee in the cup?</label>
+                        <input type="text" placeholder="Yes, ...">
+                        <div class="suggestion">Answer: Yes, there is some.</div>
+                    </div>
+                    <div class="written-question" data-answer="no, there aren't|no">
+                        <label>7. Are there any books on the desk?</label>
+                        <input type="text" placeholder="No, ...">
+                        <div class="suggestion">Answer: No, there aren't any.</div>
+                    </div>
+                    <div class="written-question" data-answer="no, there isn't|no">
+                        <label>8. Is there a mouse next to the laptop?</label>
+                        <input type="text" placeholder="No, ...">
+                        <div class="suggestion">Answer: No, there isn't.</div>
+                    </div>
+                </div>
+
+                <div class="exercise-unit">
+                    <h3>Exercise 2 – About your desk</h3>
+                    <p>Answer the questions below using complete sentences about your own desk.</p>
+                    <div class="written-question">
+                        <label>1. What items are on your desk right now?</label>
+                        <input type="text" placeholder="On my desk, I have...">
+                    </div>
+                    <div class="written-question">
+                        <label>2. Is your setup minimalist?</label>
+                        <input type="text" placeholder="My setup is...">
+                    </div>
+                </div>
+
+                <button class="btn-check" onclick="checkAllPractice('practice')">Check Answers (Ex 1)</button>
+                <div id="practice-result"></div>
+            </main>
+        </div>
+
+        <!-- TAB 3: SPEAKING -->
+        <div id="speaking" class="tab-content">
+            <main class="main-panel">
+                <h2 class="section-title">Speaking: Productivity Tip</h2>
+                <p style="margin-bottom: 30px;">Imagine you are an entrepreneur. Describe your setup using prepositions.</p>
+                <div class="speaking-grid">
+                    <div class="speaking-card"><div class="number">1</div><div class="question-text">Describe your current desk setup. What is on it?</div><button class="audio-btn" onclick="playAudio('Describe your current desk setup. What is on it?')">🔊</button></div>
+                    <div class="speaking-card"><div class="number">2</div><div class="question-text">Do you use a portable stand for your laptop?</div><button class="audio-btn" onclick="playAudio('Do you use a portable stand for your laptop?')">🔊</button></div>
+                    <div class="speaking-card"><div class="number">3</div><div class="question-text">Where do you keep your charging cables?</div><button class="audio-btn" onclick="playAudio('Where do you keep your charging cables?')">🔊</button></div>
+                    <div class="speaking-card"><div class="number">4</div><div class="question-text">How many notebooks do you have in your bag?</div><button class="audio-btn" onclick="playAudio('How many notebooks do you have in your bag?')">🔊</button></div>
+                    <div class="speaking-card"><div class="number">5</div><div class="question-text">Do you like a minimalist setup or a busy desk?</div><button class="audio-btn" onclick="playAudio('Do you like a minimalist setup or a busy desk?')">🔊</button></div>
+                    <div class="speaking-card"><div class="number">6</div><div class="question-text">What is next to your computer right now?</div><button class="audio-btn" onclick="playAudio('What is next to your computer right now?')">🔊</button></div>
+                    <div class="speaking-card"><div class="number">7</div><div class="question-text">Do you use a wireless keyboard or a trackpad?</div><button class="audio-btn" onclick="playAudio('Do you use a wireless keyboard or a trackpad?')">🔊</button></div>
+                    <div class="speaking-card"><div class="number">8</div><div class="question-text">Can you work productively in a café?</div><button class="audio-btn" onclick="playAudio('Can you work productively in a café?')">🔊</button></div>
+                    <div class="speaking-card"><div class="number">9</div><div class="question-text">Name three essential office supplies for you.</div><button class="audio-btn" onclick="playAudio('Name three essential office supplies for you.')">🔊</button></div>
+                    <div class="speaking-card"><div class="number">10</div><div class="question-text">What is under your monitor or laptop stand?</div><button class="audio-btn" onclick="playAudio('What is under your monitor or laptop stand?')">🔊</button></div>
+                </div>
+            </main>
+        </div>
+    </div>
+
+    <script>
+        function changeTab(evt, tabId) {
+            const contents = document.querySelectorAll('.tab-content');
+            contents.forEach(c => c.classList.remove('active'));
+            const buttons = document.querySelectorAll('.tab-button');
+            buttons.forEach(b => b.classList.remove('active'));
+            document.getElementById(tabId).classList.add('active');
+            evt.currentTarget.classList.add('active');
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        function playAudio(text) {
+            if ('speechSynthesis' in window) {
+                window.speechSynthesis.cancel();
+                const msg = new SpeechSynthesisUtterance();
+                msg.text = text; msg.lang = 'en-US'; msg.rate = 0.85; 
+                window.speechSynthesis.speak(msg);
+            }
+        }
+
+        function checkAllPractice(tabId) {
+            const activeTab = document.getElementById(tabId);
+            const questions = activeTab.querySelectorAll('.written-question');
+            let correctCount = 0;
+            const questionsWithAnswers = Array.from(questions).filter(q => q.hasAttribute('data-answer'));
+            let totalQuestions = questionsWithAnswers.length;
+            
+            questionsWithAnswers.forEach(q => {
+                const input = q.querySelector('input');
+                const val = input.value.toLowerCase().trim();
+                const answerAttr = q.getAttribute('data-answer');
+                if (answerAttr) {
+                    const keywords = answerAttr.toLowerCase().split('|'); 
+                    let isCorrect = keywords.some(k => val.includes(k.trim()));
+                    if (isCorrect && val.length > 0) {
+                        input.style.borderColor = 'var(--success-green)';
+                        input.style.backgroundColor = '#f0fdf4';
+                        correctCount++;
+                    } else {
+                        input.style.borderColor = 'var(--terracota)';
+                        input.style.backgroundColor = '#fff5f5';
+                        const suggestion = q.querySelector('.suggestion');
+                        if (suggestion) suggestion.style.display = 'block';
+                    }
+                }
+            });
+
+            const resultDisplay = document.getElementById(tabId + '-result');
+            if (resultDisplay) {
+                resultDisplay.style.display = 'block';
+                resultDisplay.style.backgroundColor = correctCount === totalQuestions ? '#f0fdf4' : '#fef2f2';
+                resultDisplay.style.color = correctCount === totalQuestions ? '#166534' : '#991b1b';
+                resultDisplay.innerHTML = `Result: ${correctCount} of ${totalQuestions} correct for Exercise 1!`;
+            }
+        }
+    </script>
+</body>
+</html>
